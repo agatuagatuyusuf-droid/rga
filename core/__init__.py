@@ -1,0 +1,1 @@
+# Core module for platform abstraction and shared utilities.

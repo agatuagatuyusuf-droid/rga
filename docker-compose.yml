@@ -1,0 +1,81 @@
+version: "3.9"
+
+services:
+  gateway:
+    build: .
+    container_name: hermes-gateway
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - hermes-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: hermes-gateway-postgres
+    environment:
+      POSTGRES_USER: hermes
+      POSTGRES_PASSWORD: hermes
+      POSTGRES_DB: hermes_gateway
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hermes -d hermes_gateway"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hermes-network
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: hermes-gateway-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - hermes-network
+    restart: unless-stopped
+
+  # RAGFlow is expected to be running externally (or you can add your own RAGFlow service here)
+  # ragflow:
+  #   image: infiniflow/ragflow:latest
+  #   container_name: hermes-ragflow
+  #   ports:
+  #     - "9380:9380"
+  #   environment:
+  #     - RAGFLOW_DB_HOST=ragflow-postgres
+  #   depends_on:
+  #     - ragflow-postgres
+  #   networks:
+  #     - hermes-network
+  #   restart: unless-stopped
+  #
+  # ragflow-postgres:
+  #   image: postgres:16-alpine
+  #   container_name: hermes-ragflow-postgres
+  #   environment:
+  #     POSTGRES_USER: ragflow
+  #     POSTGRES_PASSWORD: ragflow
+  #     POSTGRES_DB: ragflow
+  #   networks:
+  #     - hermes-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  hermes-network:
+    driver: bridge

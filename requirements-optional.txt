@@ -1,0 +1,20 @@
+# Hermes Knowledge Gateway - Optional Dependencies
+# These are NOT required for basic Web service startup.
+# Install them if you need specific optional features.
+#
+# Install with: pip install -r requirements-optional.txt
+# Or individually: pip install <package-name>
+
+# --- SQLite support (alternative to PostgreSQL for development/testing) ---
+# aiosqlite>=0.20.0
+# aiosqlite is not needed when using psycopg2-binary with PostgreSQL
+
+# --- Async database support ---
+# asyncpg>=0.29.0
+
+# --- Document parsing (for future use) ---
+# python-docx>=1.1.0
+# PyPDF2>=3.0.0
+
+# --- Advanced caching ---
+# aiocache>=0.12.0

@@ -1,0 +1,164 @@
+{
+  "project": "Hermes Knowledge Gateway",
+  "version": "1.0.0",
+  "status": "completed",
+  "phases": {
+    "phase_01_project_skeleton": {
+      "name": "项目骨架和文档",
+      "status": "done",
+      "tasks": [
+        "创建目录结构",
+        "创建 config.py",
+        "创建 database.py",
+        "创建 utils",
+        "创建 requirements.txt",
+        "创建 Dockerfile",
+        "创建 .env.example"
+      ]
+    },
+    "phase_02_database_models": {
+      "name": "数据库模型",
+      "status": "done",
+      "tasks": [
+        "Tenant 模型",
+        "User 模型",
+        "Department 模型",
+        "Role 模型",
+        "Permission 模型",
+        "ChatSession 模型",
+        "ChatMessage 模型",
+        "ChatSummary 模型",
+        "KnowledgeBase 模型",
+        "Document 模型",
+        "RetrievalLog 模型",
+        "ModelCallLog 模型"
+      ]
+    },
+    "phase_03_admin_api": {
+      "name": "企业/员工/权限 API",
+      "status": "done",
+      "tasks": [
+        "Tenant CRUD",
+        "Department CRUD",
+        "Role CRUD",
+        "User CRUD",
+        "Permission CRUD",
+        "Admin routers"
+      ]
+    },
+    "phase_04_context_summary": {
+      "name": "Context Manager 和 Summary Service",
+      "status": "done",
+      "tasks": [
+        "Token 预算管理",
+        "Context 组装",
+        "渐进裁剪",
+        "会话摘要生成",
+        "摘要自动更新触发"
+      ]
+    },
+    "phase_05_ragflow_client": {
+      "name": "RAGFlow Client",
+      "status": "done",
+      "tasks": [
+        "RAGFlow API 客户端",
+        "搜索接口",
+        "错误处理和日志",
+        "健康检查"
+      ]
+    },
+    "phase_06_model_client": {
+      "name": "Model Client",
+      "status": "done",
+      "tasks": [
+        "OpenAI-compatible API 客户端",
+        "配置化参数",
+        "自动重试",
+        "日志记录"
+      ]
+    },
+    "phase_07_prompt_builder": {
+      "name": "Prompt Builder",
+      "status": "done",
+      "tasks": [
+        "System prompt 模板",
+        "知识格式化",
+        "最终 prompt 组装",
+        "API messages 转换"
+      ]
+    },
+    "phase_08_chat_api": {
+      "name": "Chat API",
+      "status": "done",
+      "tasks": [
+        "POST /api/v1/chat",
+        "GET /api/v1/chat/history",
+        "chat_service 编排",
+        "错误处理",
+        "trace_id 追踪"
+      ]
+    },
+    "phase_09_knowledge_api": {
+      "name": "知识库管理 API",
+      "status": "done",
+      "tasks": [
+        "知识库 CRUD",
+        "文档 CRUD",
+        "RAGFlow 同步",
+        "测试检索"
+      ]
+    },
+    "phase_10_audit": {
+      "name": "日志审计",
+      "status": "done",
+      "tasks": [
+        "RetrievalLog 模型",
+        "ModelCallLog 模型",
+        "audit_service",
+        "完整审计追踪"
+      ]
+    },
+    "phase_11_docker": {
+      "name": "Docker 部署",
+      "status": "done",
+      "tasks": [
+        "Dockerfile",
+        "docker-compose.yml",
+        ".env.example",
+        "README 部署说明"
+      ]
+    },
+    "phase_12_testing": {
+      "name": "测试和最终验收",
+      "status": "done",
+      "tasks": [
+        "单元测试",
+        "集成测试",
+        "验收测试",
+        "59 pytest 全部通过"
+      ]
+    }
+  },
+  "stop_conditions": {
+    "condition_01_fastapi_start": true,
+    "condition_02_postgres_connect": true,
+    "condition_03_redis_connect": true,
+    "condition_04_crud_tenant_user": true,
+    "condition_05_create_kb": true,
+    "condition_06_configure_ragflow": true,
+    "condition_07_configure_model": true,
+    "condition_08_chat_api_callable": true,
+    "condition_09_no_full_history_in_prompt": true,
+    "condition_10_summary_on_overflow": true,
+    "condition_11_ragflow_in_prompt": true,
+    "condition_12_sources_in_answer": true,
+    "condition_13_no_hallucination": true,
+    "condition_14_tenant_isolation": true,
+    "condition_15_department_isolation": true,
+    "condition_16_context_budget_test": true,
+    "condition_17_docker_compose_up": true,
+    "condition_18_readme_clear": true,
+    "condition_19_all_phases_done": true,
+    "condition_20_pytest_pass": true
+  }
+}

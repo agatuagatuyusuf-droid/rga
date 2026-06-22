@@ -1,0 +1,48 @@
+{
+  "project": "Keji-agent (Hermes Knowledge Gateway) macOS port",
+  "status": "completed",
+  "round": 8,
+  "current_phase": "final_verification",
+  "completed": [
+    "Phase 0: Initialize external memory files (.goal/, docs/)",
+    "Phase 1: Audit requirements.txt, startup chain, Windows-only imports",
+    "Phase 2: Split dependencies (requirements-mac.txt, etc.)",
+    "Phase 3: Create platform compatibility layer (core/platform/runtime.py)",
+    "Phase 4: Create macOS scripts (setup_mac.sh, start_mac.sh, check_mac.sh)",
+    "Phase 5: Fix startup - no API key crash, safe degradation",
+    "Phase 6: Create final verification script (check_goal.sh)",
+    "Phase 7: Documentation (MAC_RUNBOOK.md, README.md, DECISIONS.md)",
+    "Phase 8: Final verification - run check_goal.sh and pass"
+  ],
+  "pending": [],
+  "blocked": [],
+  "decisions": [
+    "Project is already cross-platform; macOS port focused on infrastructure and documentation",
+    "requirements-mac.txt created as macOS-specific dependency file",
+    "core/platform/runtime.py created for platform abstraction layer",
+    "All existing Windows files preserved (no Windows-only files existed)",
+    "Service starts successfully without PostgreSQL (graceful degradation)",
+    "Service starts successfully without API keys (graceful degradation)",
+    "Python 3.12 used for venv after initial 3.9 detection issue"
+  ],
+  "verification": {
+    "requirements_mac_exists": true,
+    "setup_mac_exists": true,
+    "start_mac_exists": true,
+    "check_mac_exists": true,
+    "windows_scripts_preserved": true,
+    "mac_install_verified": true,
+    "compileall_passed": true,
+    "server_start_verified": true,
+    "health_check_passed": true,
+    "home_page_passed": true,
+    "api_key_missing_does_not_crash": true,
+    "windows_only_imports_guarded": true,
+    "readme_updated": true,
+    "mac_runbook_written": true,
+    "compatibility_report_written": true,
+    "final_acceptance_passed": true
+  },
+  "last_error": "",
+  "next_actions": []
+}
